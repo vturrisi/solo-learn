@@ -32,12 +32,12 @@ def ressl_loss_func(
     queue of past elements.
 
     Args:
-        query (torch.Tensor): NxD Tensor containing the queries from view 1.
-        key (torch.Tensor): NxD Tensor containing the queries from view 2.
+        q (torch.Tensor): NxD Tensor containing the queries from view 1.
+        k (torch.Tensor): NxD Tensor containing the keys from view 2.
         queue (torch.Tensor): a queue of negative samples for the contrastive loss.
-        temperature_q (float, optional): [description]. temperature of the softmax for the query.
+        temperature_q (float, optional): temperature of the softmax for the query.
             Defaults to 0.1.
-        temperature_k (float, optional): [description]. temperature of the softmax for the key.
+        temperature_k (float, optional): temperature of the softmax for the key.
             Defaults to 0.04.
 
     Returns:
