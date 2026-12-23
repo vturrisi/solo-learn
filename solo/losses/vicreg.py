@@ -75,8 +75,9 @@ def covariance_loss(z1: torch.Tensor, z2: torch.Tensor) -> torch.Tensor:
     cov_z1 = (z1.T @ z1) / (N - 1)
     cov_z2 = (z2.T @ z2) / (N - 1)
 
-    diag = torch.eye(D, device=z1.device)
-    cov_loss = cov_z1[~diag.bool()].pow_(2).sum() / D + cov_z2[~diag.bool()].pow_(2).sum() / D
+    cov_z1.fill_diagonal_(0.0)
+    cov_z2.fill_diagonal_(0.0)
+    cov_loss = cov_z1.pow_(2).sum() / D + cov_z2.pow_(2).sum() / D
     return cov_loss
 
 
