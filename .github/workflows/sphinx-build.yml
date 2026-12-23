@@ -34,7 +34,7 @@ jobs:
         run: |
             sphinx-build -b html docs/source docs/build
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v6
         with:
           name: DocumentationHTML
           path: docs/build/html/
